@@ -1,5 +1,7 @@
 Wizard allows multi-page forms to be easily created and managed.
 
+Wizard provides a single action to submit all 
+
 ## Routing
 Add routes for Wizard in your routing config.
 
