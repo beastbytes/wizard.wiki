@@ -38,21 +38,21 @@ public function __construct(
 }
 ```
 #### Initialisation Methods
-* withAutoAdvance(bool) - __optional__ - Determines which step Wizard redirects to if it has been sent back to an earlier step. If __true__ Wizard will always redirect to the first unprocessed step, if __false__ Wizard will redirect to the next step.
-Has no effect if ForwardOnly is __true__.
-Default __true__
-* withForwardOnly(bool) - __optional__ - If __true__, Wizard can not return to an earlier step and will always redirect to the next step.
-Default __false__
-* withCompletedRoute(string) - __required__ - the route Wizard redirects to on completion
-* withDefaultBranch(bool) - __optional__ - Wizard will use the default (first) branch
-* withExpiredRoute(string) - __required__ if Timeout set - the route Wizard redirects if a step timeout expires
-* withSessionKey(string) - __optional__ - The Wizard session key
+* withAutoAdvance(bool) - _optional_ - Determines which step Wizard redirects to if it has been sent back to an earlier step. If _true_ Wizard will always redirect to the first unprocessed step, if _false_ Wizard will redirect to the next step.
+Has no effect if ForwardOnly is _true_.
+Default _true_
+* withForwardOnly(bool) - _optional_ - If _true_, Wizard can not return to an earlier step and will always redirect to the next step.
+Default _false_
+* withCompletedRoute(string) - _required_ - the route Wizard redirects to on completion
+* withDefaultBranch(bool) - _optional_ - Wizard will use the default (first) branch
+* withExpiredRoute(string) - _required_ if Timeout set - the route Wizard redirects if a step timeout expires
+* withSessionKey(string) - _optional_ - The Wizard session key
 Default __'Wizard'__
-* withStepParameter(string) - __optional__ - The route parameter in the step route. It is used to create user-friendly URLs; it has no other purpose.
-Example: if not given, the step URL will be something like __'/wizard'__. If given, the step URL will be something like __'/wizard/step_1'__.
-* withStepRoute(string) - __required__ - the route Wizard redirects to to process steps
-* withSteps(array) - __required__ - the steps to process
-* withStepTimeout(int) - __optional__ - Step timeout in seconds
+* withStepParameter(string) - _optional_ - The route parameter in the step route. It is used to create user-friendly URLs; it has no other purpose.
+Example: if not given, the step URL will be something like _'/wizard'_. If given, the step URL will be something like _'/wizard/step_1'_.
+* withStepRoute(string) - _required_ - the route Wizard redirects to to process steps
+* withSteps(array) - _required_ - the steps to process
+* withStepTimeout(int) - _optional_ - Step timeout in seconds
 Default 0 - no step timeout
 
 
