@@ -22,7 +22,7 @@ $event->continue(false);
 This event is raised twice for each step processed; it does what Actions normally do, i.e. renders the form, then validates and saves data on form submission.
 
 ```php
-public function stepEventHandler(Step $event)
+public function stepEventHandler(Step $event): void
 {
     switch(
         $event
@@ -39,7 +39,7 @@ public function stepEventHandler(Step $event)
     }
 }
 
-private function processStep1(Step $event)
+private function processStep1(Step $event): void
 {
     $form = new Step1Form();
 
