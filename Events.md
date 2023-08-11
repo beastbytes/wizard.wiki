@@ -5,7 +5,7 @@ Wizard raises events events as it runs.
 * AfterWizard - raised when the Wizard has processed all steps, has been paused, or has been halted.
 * StepExpired - raised if a step has expired
 
-Typically, event handlers will be a methods in the controller using Wizard.
+Typically, event handlers will be methods in the controller using Wizard.
 
 Event handlers can access Wizard using
 ```php
