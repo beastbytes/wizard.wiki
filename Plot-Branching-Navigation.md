@@ -18,7 +18,7 @@ $this
 ```
 
 ## Branching
-The step event handler defines which branches to use by calling Step::setBranches(). For example, if the user selected _dog_ the _cat_or_dog_ step, the step event handler would:
+The step event handler defines which branches to use by calling Step::setBranches(). For example, if the user selected in the _dog_ the _cat_or_dog_ step, the step event handler would:
 ```php
 $event->setBranches([
     'cat' => Wizard::BRANCH_DISABLE,
