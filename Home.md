@@ -55,5 +55,18 @@ Example: if not given, the step URL will be something like _'/wizard'_. If given
 * withStepTimeout(int) - _optional_ - Step timeout in seconds
 Default 0 - no step timeout
 
+#### Action
+The controller action is very simple:
+```php
+public function wizard(ServerRequestInterface $request): ResponseInterface
+{
+    return $this
+        ->wizard
+        ->step($request)
+    ;
+}
+```
+_TIP:_ BeastBytes\Wizard\WizardTrait provides the wizard action.
+
 
 
