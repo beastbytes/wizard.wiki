@@ -13,8 +13,8 @@ $routes = [
         ->action([WizardController::class, 'expired'])
         ->name('WizardStepExpired'),
     Route::methods([Method::GET, Method::POST], '/wizard')
-    // or Route::methods([Method::GET, Method::POST], '/wizard/{step:\w+}')
-        ->action([WizardController::class, 'step'])
+    // or Route::methods([Method::GET, Method::POST], '/wizard/{step:\w+}') for user-friendly URLs
+        ->action([WizardController::class, 'wizard'])
         ->name('WizardStep'),
 ];
 ```
@@ -31,8 +31,8 @@ public function __construct(
     // other initialisation
     $this->wizard = $this // minimal wizard initialisation
         ->wizard
-        ->withCompletedRoute(self::COMPLETED_ROUTE)
-        ->withStepRoute(self::STEP_ROUTE)
+        ->withCompletedRoute('WizardCompleted')
+        ->withStepRoute('WizardStep')
         ->withSteps(['step_1', 'step_2', 'step_3', ..., 'step_n'])
     ;
 }
