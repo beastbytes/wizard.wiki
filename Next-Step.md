@@ -22,6 +22,13 @@ In this example, when Wizard returns to and processes _step_2_, Wizard will go t
 ```php
 $this
     ->wizard
-    ->withAutoAdvance(Wizard::AUTO_ADVANCE)
+    ->withAutoAdvance(!Wizard::AUTO_ADVANCE)
     ->steps(['step_1', 'step_2', 'step_3', 'step_4', 'go_to_step_2', 'step_6', 'step_7']);
 ```
+
+## Repeated Steps
+Wizard can repeat a step to collect multiple sets of the same data. To repeat a step, the event hander calls Step::goto($goto), where $goto === Wizard::DIRECTION_REPEAT.
+
+It is the event handler's responsibility to determine how many times the step is repeated.
+
+Data for a repeated step is saved in the normal way, i.e. $event->setData($form). Wizard takes care of saving multiple sets of repeated data.
