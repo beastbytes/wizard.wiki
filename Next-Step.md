@@ -11,10 +11,10 @@ If Wizard is returned to an earlier step, Wizard::autoAdvance determines the nex
 * Wizard::autoAdvance === !Wizard::AUTO_ADVANCE (false) - Wizard goes to the next step
 
 ### Example
-
+In this example, when Wizard returns to and processes _step_2_
 ```php
 $this
     ->wizard
     ->withAutoAdvance(Wizard::AUTO_ADVANCE)
-    ->steps(['step_1', 'step_2', 'step_3', 'step_4', 'step_5', 'step_6', 'go_to_step_2', 'step_7', 'step_8', 'step_9');
+    ->steps(['step_1', 'step_2', 'step_3', 'step_4', 'go_to_step_2', 'step_6', 'step_7']);
 ```
