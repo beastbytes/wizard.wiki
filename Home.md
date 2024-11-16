@@ -2,16 +2,10 @@ Wizard allows multi-page forms to be easily created and managed using a single c
 
 ## Using Wizard
 ### Routing
-Add routes for Wizard in your routing config.
+Add A route for the Wizard in your routing config.
 
 ```php
 $routes = [
-    Route::get('/wizard/completed')
-        ->action([WizardController::class, 'completed'])
-        ->name('WizardCompleted'),
-    Route::get('/wizard/step-expired')
-        ->action([WizardController::class, 'expired'])
-        ->name('WizardStepExpired'),
     Route::methods([Method::GET, Method::POST], '/wizard')
     // or Route::methods([Method::GET, Method::POST], '/wizard/{step:\w+}') for user-friendly URLs
         ->action([WizardController::class, 'wizard'])
@@ -19,54 +13,35 @@ $routes = [
 ];
 ```
 
-### Controller
-Inject the Wizard in the controller's constructor and initialise it.
+### Action
+Inject the Wizard into the action, initialise it, then call the Wizard's step() method.
 
-```php
-public function __construct(
-    // other constructor injections
-    private WizardInterface $wizard)
-): void
-{
-    // other initialisation
-    $this->wizard = $this // minimal wizard initialisation
-        ->wizard
-        ->withCompletedRoute('WizardCompleted')
-        ->withStepRoute('WizardStep')
-        ->withSteps(['step_1', 'step_2', 'step_3', ..., 'step_n'])
-    ;
-}
-```
 #### Initialisation Methods
 * withAutoAdvance(bool) - _optional_ - Determines which step Wizard redirects to if it has been sent back to an earlier step. If _true_ Wizard will always redirect to the first unprocessed step, if _false_ Wizard will redirect to the next step.
 Has no effect if ForwardOnly is _true_.
 Default _true_
+* withDefaultBranch(bool) - _optional_ - Wizard will use the default (first) branch
 * withForwardOnly(bool) - _optional_ - If _true_, Wizard can not return to an earlier step and will always redirect to the next step.
 Default _false_
-* withCompletedRoute(string) - _required_ - the route Wizard redirects to on completion
-* withDefaultBranch(bool) - _optional_ - Wizard will use the default (first) branch
-* withExpiredRoute(string) - _required_ if Timeout set - the route Wizard redirects if a step timeout expires
-* withSessionKey(string) - _optional_ - The Wizard session key
-Default __'Wizard'__
+* withId(string) - _optional_ if only one Wizard, _required_ if more than one Wizard, Used by event handlers to decide if they should handle the event
 * withStepParameter(string) - _optional_ - The route parameter in the step route. It is used to create user-friendly URLs; it has no other purpose.
 Example: if not given, the step URL will be something like _'/wizard'_. If given, the step URL will be something like _'/wizard/step_1'_.
-* withStepRoute(string) - _required_ - the route Wizard redirects to to process steps
 * withSteps(array) - _required_ - the steps to process
 * withStepTimeout(int) - _optional_ - Step timeout in seconds
 Default 0 - no step timeout
+* withSessionKey(string) - _optional_ - The Wizard session key
+Default __'__wizard'__
 
-#### Action
-The controller action is very simple:
 ```php
-public function wizard(ServerRequestInterface $request): ResponseInterface
+public function wizard(ServerRequestInterface $request, WizardInterface $wizard): ResponseInterface
 {
-    return $this
-        ->wizard
+    return $wizard
+        ->withId(self::class)
+        ->withSteps(['step1', 'step2', 'step3'])
         ->step($request)
     ;
 }
 ```
-_TIP:_ BeastBytes\Wizard\WizardTrait provides the wizard action.
 
 
 
